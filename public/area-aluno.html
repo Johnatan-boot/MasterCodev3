@@ -12,6 +12,7 @@
       color: #e0e0e0;
       font-family: 'Consolas', monospace;
     }
+
     .course-card {
       background: rgba(26,26,26,0.85);
       border-radius: 12px;
@@ -23,19 +24,21 @@
       transform: translateY(-8px);
       box-shadow: 0 10px 20px rgba(0,255,100,0.4);
     }
+
     .btn-access {
       background-color: #00ff66;
       color: #000;
       font-weight: bold;
       border: none;
       border-radius: 6px;
+      transition: background-color 0.3s, color 0.3s;
     }
     .btn-access:hover {
       background-color: #ff4fa3;
       color: #fff;
     }
 
-        /* 🌐 Navbar */
+    /* 🌐 Navbar */
     .navbar {
       background-color: #0d0d0d;
       border-bottom: 2px solid #00ff00;
@@ -47,7 +50,6 @@
       font-weight: bold;
       letter-spacing: 1px;
     }
-
     .navbar-brand:hover {
       color: #ff4fa3;
     }
@@ -56,12 +58,10 @@
       color: #e0e0e0;
       transition: color 0.3s;
     }
-
     .nav-link:hover {
       color: #ff4fa3;
       text-shadow: 0 0 6px rgba(255, 79, 163, 0.7);
     }
-
     .nav-link.active {
       color: #ff4fa3;
       text-shadow: 0 0 6px rgba(255, 79, 163, 0.8);
@@ -73,7 +73,6 @@
       border: 1px solid #00ff00;
       color: #e0e0e0;
     }
-
     .form-control:focus {
       box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
       border-color: #00ff00;
@@ -86,7 +85,6 @@
       border-radius: 8px;
       transition: 0.3s;
     }
-
     .btn-magenta:hover {
       background-color: #b3007d;
       box-shadow: 0 0 10px rgba(179, 0, 125, 0.5);
@@ -101,58 +99,49 @@
         margin-bottom: 10px;
         font-size: 1.2rem;
       }
-
       .navbar-toggler {
         display: block;
         margin: 0 auto;
       }
-
       .navbar-collapse {
         text-align: center;
       }
-
       .navbar-nav .nav-link {
         font-size: 0.95rem;
         padding: 8px 0;
       }
-
       form.d-flex {
         flex-direction: column;
         align-items: center;
         gap: 5px;
         margin-top: 10px;
       }
-
       .form-control {
         width: 90%;
       }
-
       .btn-magenta {
         width: 90%;
       }
     }
-      /* 🦶 Footer */
+
+    /* 🦶 Footer */
     .footer-custom {
       background-color: #0f0f0f;
       color: #d1d1d1;
       margin-top: 4rem;
     }
-
     .footer-title {
       color: #00ff66;
       font-weight: 600;
       margin-bottom: 1rem;
     }
-
     .footer-link {
       color: #d1d1d1;
       text-decoration: none;
     }
-
     .footer-link:hover {
       color: #ff0080;
     }
-
     .social-link {
       color: #d1d1d1;
       text-decoration: none;
@@ -161,7 +150,6 @@
       gap: 0.5rem;
       transition: color 0.3s;
     }
-
     .social-link:hover {
       color: #ff0080;
     }
@@ -170,56 +158,96 @@
 <body>
 
 <!-- ✅ Navbar -->
-  <nav class="navbar navbar-expand-lg">
-    <div class="container-fluid">
-      <a class="navbar-brand" href="#">MasterCode &lt;/&gt;</a>
+<nav class="navbar navbar-expand-lg">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">
+      <img height="70" width="70" src="./logo.png" alt="logo mastercode">
+    </a>
 
-      <button class="navbar-toggler text-success border-success" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+    <button class="navbar-toggler text-success border-success" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
 
-      <div class="collapse navbar-collapse justify-content-center" id="navbarSupportedContent">
-        <ul class="navbar-nav mb-2 mb-lg-0 text-center">
-          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link active" href="perfil.html">Perfil</a></li>
-          <li class="nav-item"><a class="nav-link" href="servicos.html">Serviços</a></li>
-          <li class="nav-item"><a class="nav-link" href="orcamentos.html">Orçamentos</a></li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="cursos.html" data-bs-toggle="dropdown">Cursos</a>
-            <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="#">Curso 1</a></li>
-              <li><a class="dropdown-item" href="#">Curso 2</a></li>
-              <li><a class="dropdown-item" href="#">Curso 3</a></li>
-              <li><a class="dropdown-item" href="#">Curso 4</a></li>
-            </ul>
-          </li>
-          <li class="nav-item"><a class="nav-link" href="#">Login</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">Cadastro</a></li>
+    <div class="collapse navbar-collapse justify-content-between" id="navbarSupportedContent">
+      <ul class="navbar-nav mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link active" href="home.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="perfil.html">Perfil</a></li>
+        <li class="nav-item"><a class="nav-link" href="servicos.html">Serviços</a></li>
+        <li class="nav-item"><a class="nav-link" href="orcamentos.html">Orçamentos</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Cursos</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="cursos.html">Curso 1</a></li>
+            <li><a class="dropdown-item" href="cursos.html">Curso 2</a></li>
+            <li><a class="dropdown-item" href="cursos.html">Curso 3</a></li>
+            <li><a class="dropdown-item" href="cursos.html">Curso 4</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="inscri-cursos.html">inscrições</a></li>
+          <li class="nav-item"><a class="nav-link" href="area-aluno.html">Area Aluno</a></li>
+        <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="cadastro.html">Cadastro</a></li>
+      </ul>
+
+      <!-- ✅ Campo de busca corrigido -->
+      <form class="d-flex align-items-center gap-2" role="search" onsubmit="event.preventDefault(); buscarCurso();">
+        <input class="form-control" id="searchInput" type="search" placeholder="Buscar curso..." aria-label="Search">
+        <button class="btn-magenta d-flex align-items-center justify-content-center px-3" type="submit">
+          <i class="bi bi-search"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero-section text-center p-5">
+  <h1 class="hero-title">🎓 Meus Cursos</h1>
+  <p>Gerencie e acesse os cursos nos quais você está inscrito.</p>
+</section>
+
+<!-- Lista de Cursos -->
+<div class="container my-5">
+  <div class="row g-4" id="enrolledList"></div>
+</div>
+
+<!-- ✅ Footer -->
+<footer class="footer-custom text-center text-lg-start">
+  <div class="container py-5">
+    <div class="row gy-4">
+      <div class="col-lg-4">
+        <h5 class="footer-title">💻 Mastercode &lt;/&gt;</h5>
+        <p>Projeto com tema hacker moderno, design responsivo e interativo.</p>
+      </div>
+      <div class="col-lg-4">
+        <h5 class="footer-title">Links Úteis</h5>
+        <ul class="list-unstyled">
+          <li><a href="index.html" class="footer-link">Home</a></li>
+          <li><a href="perfil.html" class="footer-link">Perfil</a></li>
+          <li><a href="servicos.html" class="footer-link">Serviços</a></li>
+          <li><a href="orcamentos.html" class="footer-link">Orçamentos</a></li>
+          <li><a href="cursos.html" class="footer-link">Cursos</a></li>
         </ul>
-
-        <!-- Formulário de busca -->
-        <form class="d-flex ms-lg-3" role="search">
-          <input class="form-control me-2" type="search" placeholder="Pesquisar...">
-          <button class="btn-magenta" type="submit">Search</button>
-        </form>
+      </div>
+      <div class="col-lg-4">
+        <h5 class="footer-title">Redes Sociais</h5>
+        <a href="#" class="social-link"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+        <a href="#" class="social-link"><i class="bi bi-facebook"></i> Facebook</a>
+        <a href="#" class="social-link"><i class="bi bi-instagram"></i> Instagram</a>
+        <a href="#" class="social-link"><i class="bi bi-youtube"></i> YouTube</a>
       </div>
     </div>
-  </nav>
-
-  <!-- Hero -->
-  <section class="hero-section text-center p-5">
-    <h1 class="hero-title">🎓 Meus Cursos</h1>
-    <p>Gerencie e acesse os cursos nos quais você está inscrito.</p>
-  </section>
-
-  <!-- Lista de Cursos -->
-  <div class="container my-5">
-    <div class="row g-4" id="enrolledList"></div>
   </div>
+  <div class="text-center p-3 bg-black">© 2025 Mastercode — Todos os direitos reservados.</div>
+</footer>
 
-  <script>
-  const enrolledList = document.getElementById('enrolledList');
+<!-- ✅ Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Recupera cursos inscritos
   const enrolled = JSON.parse(localStorage.getItem('enrolledCourses')) || [];
+  const enrolledList = document.getElementById('enrolledList');
 
   function renderEnrolled() {
     enrolledList.innerHTML = '';
@@ -233,9 +261,9 @@
       enrolledList.innerHTML += `
         <div class="col-md-4">
           <div class="course-card h-100">
-            <i class="bi ${course.icon}" style="font-size:2rem; color:#00ff66"></i>
-            <h5 class="mt-3">${course.title}</h5>
-            <p>${course.desc}</p>
+            <i class="bi ${course.icon || 'bi-laptop'}" style="font-size:2rem; color:#00ff66"></i>
+            <h5 class="mt-3">${course.title || 'Curso sem título'}</h5>
+            <p>${course.desc || 'Descrição não disponível'}</p>
             <button class="btn btn-access w-100" onclick="openCourse(${course.id})">Acessar Curso</button>
           </div>
         </div>`;
@@ -250,8 +278,21 @@
     }
   }
 
+  // 🔍 Busca cursos
+  function buscarCurso() {
+    const termo = document.getElementById('searchInput').value.trim().toLowerCase();
+    const cards = enrolledList.querySelectorAll('.course-card');
+    if (termo === '') {
+      cards.forEach(card => card.parentElement.style.display = 'block');
+      return;
+    }
+    cards.forEach(card => {
+      const titulo = card.querySelector('h5')?.textContent.toLowerCase() || '';
+      card.parentElement.style.display = titulo.includes(termo) ? 'block' : 'none';
+    });
+  }
+
   renderEnrolled();
 </script>
-
 </body>
 </html>

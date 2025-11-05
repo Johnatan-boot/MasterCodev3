@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrinho - MasterCode</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #0b0c0d;
+      color: #e4e4e4;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #111;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0, 255, 0, 0.2);
+    }
+
+    header h1 {
+      color: #00ff88;
+      font-size: 1.5rem;
+    }
+
+    header a {
+      color: #e4e4e4;
+      text-decoration: none;
+      margin-left: 15px;
+      transition: 0.3s;
+    }
+
+    header a:hover {
+      color: #ff2e88;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 50px auto;
+      background-color: #151515;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+    }
+
+    h2 {
+      color: #00ff88;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1f1f1f;
+      border: 1px solid rgba(0, 255, 136, 0.3);
+      border-radius: 10px;
+      padding: 15px 20px;
+      margin-bottom: 15px;
+      transition: 0.3s;
+    }
+
+    .cart-item:hover {
+      border-color: #ff2e88;
+      transform: scale(1.02);
+    }
+
+    .cart-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .cart-info img {
+      width: 80px;
+      height: 80px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .cart-info h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: #00ff88;
+    }
+
+    .cart-info p {
+      margin: 3px 0;
+      color: #ccc;
+    }
+
+    .remove-btn {
+      background-color: transparent;
+      border: 1px solid #ff2e88;
+      color: #ff2e88;
+      padding: 8px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .remove-btn:hover {
+      background-color: #ff2e88;
+      color: #fff;
+    }
+
+    .cart-total {
+      text-align: right;
+      margin-top: 30px;
+      font-size: 1.2rem;
+    }
+
+    .checkout-btn {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      margin-top: 20px;
+      background-color: #00ff88;
+      color: #111;
+      font-weight: bold;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .checkout-btn:hover {
+      background-color: #ff2e88;
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    .empty {
+      text-align: center;
+      color: #ccc;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 600px) {
+      .cart-item {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .cart-info {
+        flex-direction: column;
+      }
+
+      .cart-info img {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🛒 MasterCode</h1>
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="cursos.html">Cursos</a>
+      <a href="area-aluno.html">Área do Aluno</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Meu Carrinho</h2>
+    <div id="cart-container"></div>
+    <div class="cart-total" id="cart-total"></div>
+    <button class="checkout-btn" id="checkout-btn">Finalizar Compra</button>
+  </main>
+
+  <script>
+    const cartContainer = document.getElementById('cart-container');
+    const cartTotal = document.getElementById('cart-total');
+    const checkoutBtn = document.getElementById('checkout-btn');
+
+    // Recupera o carrinho do localStorage
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    function renderCart() {
+      cartContainer.innerHTML = '';
+
+      if (cart.length === 0) {
+        cartContainer.innerHTML = '<p class="empty">Seu carrinho está vazio 🛍️</p>';
+        cartTotal.textContent = '';
+        checkoutBtn.style.display = 'none';
+        return;
+      }
+
+      let total = 0;
+      cart.forEach((item, index) => {
+        total += item.preco;
+
+        const div = document.createElement('div');
+        div.classList.add('cart-item');
+        div.innerHTML = `
+          <div class="cart-info">
+            <img src="${item.imagem || 'https://via.placeholder.com/80'}" alt="${item.titulo}">
+            <div>
+              <h3>${item.titulo}</h3>
+              <p>R$ ${item.preco.toFixed(2)}</p>
+            </div>
+          </div>
+          <button class="remove-btn" onclick="removeFromCart(${index})">Remover</button>
+        `;
+        cartContainer.appendChild(div);
+      });
+
+      cartTotal.textContent = `💰 Total: R$ ${total.toFixed(2)}`;
+      checkoutBtn.style.display = 'block';
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    checkoutBtn.addEventListener('click', () => {
+      alert('🟢 Compra finalizada com sucesso!');
+      localStorage.removeItem('cart');
+      renderCart();
+    });
+
+    renderCart();
+  </script>
+</body>
+</html>

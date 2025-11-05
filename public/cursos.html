@@ -115,6 +115,76 @@
       min-height: 60px;
     }
 
+  /* 🛒 Botão "Adicionar ao Carrinho" - Verde Matrix */
+.btn-add-cart {
+  background-color: #00ff66;
+  color: #000;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  width: 100%;
+  height: 45px;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Efeito hover: muda para magenta + brilho suave */
+.btn-add-cart:hover {
+  background-color: #ff4fa3;
+  color: #fff;
+  box-shadow: 0 0 10px rgba(255, 79, 163, 0.6);
+}
+
+/* Ícone dentro do botão */
+.btn-add-cart i {
+  color: #000;
+  transition: color 0.3s ease;
+}
+
+/* No hover, ícone muda para verde ou magenta (contraste invertido) */
+.btn-add-cart:hover i {
+  color: #00ff66;
+}
+
+/* 💫 Efeito pulsante ao adicionar */
+.btn-add-cart:active {
+  animation: pulseCart 0.4s ease;
+}
+
+@keyframes pulseCart {
+  0% { transform: scale(1); box-shadow: 0 0 0 rgba(255,79,163,0.5); }
+  50% { transform: scale(0.96); box-shadow: 0 0 10px rgba(255,79,163,0.6); }
+  100% { transform: scale(1); box-shadow: 0 0 0 rgba(255,79,163,0.5); }
+}
+
+@keyframes neonPulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(0,255,102,0.4); }
+  50% { box-shadow: 0 0 20px rgba(0,255,102,0.8); }
+}
+
+.btn-add-cart {
+  animation: neonPulse 2s infinite alternate;
+}
+
+
+/* 🔘 Padrão de tamanho e alinhamento dos botões dos cards */
+.course-card .btn,
+.course-card .btn-add-cart {
+  width: 100%;
+  height: 45px; /* altura padrão */
+  font-size: 0.95rem;
+  border-radius: 8px;
+}
+
+/* Para manter espaçamento uniforme entre os dois botões */
+.course-card .btn + .btn-add-cart {
+  margin-top: 0.6rem;
+}
+
+
     /* Footer */
     .footer-custom { background-color: #0f0f0f; color: #d1d1d1; }
     .footer-title { color: #00ff66; font-weight: 600; margin-bottom: 1rem; }
@@ -453,40 +523,43 @@
 <body>
 
 <!-- ✅ Navbar -->
-    <nav class="navbar navbar-expand-lg">
+  <nav class="navbar navbar-expand">
     <div class="container-fluid">
-      <a class="navbar-brand" href="#">MasterCode &lt;/&gt;</a>
-
-      <button class="navbar-toggler text-success border-success" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+      <a class="navbar-brand" href="#">
+        <img height="80px" width="80px" src="./logo.png" alt="logo mastercode">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
         <span class="navbar-toggler-icon"></span>
       </button>
-
-      <div class="collapse navbar-collapse justify-content-center" id="navbarSupportedContent">
-        <ul class="navbar-nav mb-2 mb-lg-0 text-center">
-          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link active" href="perfil.html">Perfil</a></li>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="home.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="perfil.html">Perfil</a></li>
           <li class="nav-item"><a class="nav-link" href="servicos.html">Serviços</a></li>
           <li class="nav-item"><a class="nav-link" href="orcamentos.html">Orçamentos</a></li>
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="cursos.html" data-bs-toggle="dropdown">Cursos</a>
             <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="cursos.html">Curso 1</a></li>
-              <li><a class="dropdown-item" href="cursos.html">Curso 2</a></li>
-              <li><a class="dropdown-item" href="cursos.html">Curso 3</a></li>
-              <li><a class="dropdown-item" href="cursos.html">Curso 4</a></li>
+              <li><a class="dropdown-item" href="cursos.html">curso 1</a></li>
+              <li><a class="dropdown-item" href="cursos.html">curso 2</a></li>
+              <li><a class="dropdown-item" href="cursos.html">curso 3</a></li>
+              <li><a class="dropdown-item" href="cursos.html">curso 4</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#">Outro</a></li>
             </ul>
           </li>
-            <li class="nav-item"><a class="nav-link" href="inscri-cursos.html">inscrições</a></li>
-
-          <li class="nav-item"><a class="nav-link" href="#">Login</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">Cadastro</a></li>
+          <li class="nav-item"><a class="nav-link" href="inscri-cursos.html">inscrições</a></li>
+          <li class="nav-item"><a class="nav-link" href="area-aluno.html">Area Aluno</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Log-in</a></li>
+          <li class="nav-item"><a class="nav-link" href="cadastro.html">Cadastro</a></li>
         </ul>
-
-        
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search">
+          <button class="btn-magenta" type="submit">Search</button>
+        </form>
       </div>
     </div>
   </nav>
-
   <!-- 🟩 Hero -->
   <section class="hero-section">
     <h1 class="hero-title">Cursos MasterCode</h1>
@@ -507,6 +580,10 @@
         <h5 class="course-title">HTML & CSS Moderno</h5>
         <p class="course-desc">Aprenda a construir páginas incríveis com HTML5 e CSS3 responsivo.</p>
         <a href="#" class="btn btn-magenta mt-2" onclick="verDetalhes('HTML & CSS Moderno')">Ver Curso</a>
+<button class="btn-add-cart" onclick="addToCart({ id: 1, title: 'HTML & CSS Moderno', price: 50.00, qty: 1 })">
+  <i class="bi bi-cart-plus"></i> Adicionar ao Carrinho
+</button>
+
       </div>
     </div>
 
@@ -516,6 +593,10 @@
         <h5 class="course-title">JavaScript Essencial</h5>
         <p class="course-desc">Domine a linguagem que move a web com projetos práticos.</p>
         <a href="#" class="btn btn-magenta mt-2" onclick="verDetalhes('JavaScript Essencial')">Ver Curso</a>
+<button class="btn-add-cart" onclick="addToCart({ id: 1, title: 'HTML & CSS Moderno', price: 50.00, qty: 1 })">
+  <i class="bi bi-cart-plus"></i> Adicionar ao Carrinho
+</button>
+
       </div>
     </div>
 
@@ -525,6 +606,10 @@
         <h5 class="course-title">React Avançado</h5>
         <p class="course-desc">Construa interfaces poderosas com os conceitos mais modernos do React.</p>
         <a href="#" class="btn btn-magenta mt-2" onclick="verDetalhes('React Avançado')">Ver Curso</a>
+<button class="btn-add-cart" onclick="addToCart({ id: 1, title: 'HTML & CSS Moderno', price: 50.00, qty: 1 })">
+  <i class="bi bi-cart-plus"></i> Adicionar ao Carrinho
+</button>
+
       </div>
     </div>
 
@@ -534,6 +619,10 @@
         <h5 class="course-title">Python para Iniciantes</h5>
         <p class="course-desc">Comece sua jornada na programação com uma linguagem simples e poderosa.</p>
         <a href="#" class="btn btn-magenta mt-2" onclick="verDetalhes('Python para Iniciantes')">Ver Curso</a>
+<button class="btn-add-cart" onclick="addToCart({ id: 1, title: 'HTML & CSS Moderno', price: 50.00, qty: 1 })">
+  <i class="bi bi-cart-plus"></i> Adicionar ao Carrinho
+</button>
+
       </div>
     </div>
 
@@ -543,10 +632,17 @@
         <h5 class="course-title">Cibersegurança</h5>
         <p class="course-desc">Aprenda a proteger sistemas e redes de ataques reais.</p>
         <a href="#" class="btn btn-magenta mt-2" onclick="verDetalhes('Cibersegurança')">Ver Curso</a>
+<button class="btn-add-cart" onclick="addToCart({ id: 1, title: 'HTML & CSS Moderno', price: 50.00, qty: 1 })">
+  <i class="bi bi-cart-plus"></i> Adicionar ao Carrinho
+</button>
+
       </div>
     </div>
   </div>
 </div>
+
+<div id="cartMini" class="position-fixed top-0 end-0 m-3" style="width:250px; z-index:9999;"></div>
+
 
 
   <!-- ✅ Footer -->
@@ -636,6 +732,119 @@
     localStorage.setItem("cursoSelecionado", JSON.stringify(cursos[curso]));
     window.location.href = "detalhes-curso.html";
   }
+</script>
+<!-- inclua isso no final do body das páginas onde quer o carrinho -->
+<script>
+/* Cart logic (client-side). Guarda em localStorage: key = "mc_cart" */
+const CART_KEY = 'mc_cart';
+
+function getCart(){
+  try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; }
+  catch(e){ return []; }
+}
+
+function saveCart(cart){ localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
+
+/* item = { id, title, price (number), qty (int) } */
+function addToCart(item){
+  const cart = getCart();
+  const idx = cart.findIndex(i=>i.id === item.id);
+  if(idx >= 0){
+    cart[idx].qty += item.qty || 1;
+  } else {
+    cart.push({...item, qty: item.qty || 1});
+  }
+  saveCart(cart);
+  renderCartMini();
+}
+
+/* remove item fully */
+function removeFromCart(id){
+  let cart = getCart().filter(i => i.id !== id);
+  saveCart(cart);
+  renderCartMini();
+}
+
+/* change quantity */
+function updateQty(id, qty){
+  const cart = getCart();
+  const idx = cart.findIndex(i=>i.id===id);
+  if(idx >= 0){
+    cart[idx].qty = Math.max(0, qty);
+    if(cart[idx].qty === 0) cart.splice(idx,1);
+    saveCart(cart);
+    renderCartMini();
+  }
+}
+
+function clearCart(){ localStorage.removeItem(CART_KEY); renderCartMini(); }
+
+function cartTotals(){
+  const cart = getCart();
+  const subtotal = cart.reduce((s,it)=> s + (it.price * it.qty), 0);
+  return { items: cart, subtotal, total: subtotal /* pode somar frete/taxas */ };
+}
+
+/* Render mini-cart (adicione um container com id="cartMini" no HTML) */
+function renderCartMini(){
+  const el = document.getElementById('cartMini');
+  if(!el) return;
+  const {items, subtotal} = cartTotals();
+  if(items.length === 0){
+    el.innerHTML = '<div class="p-2 text-muted">Carrinho vazio</div>';
+    return;
+  }
+  el.innerHTML = items.map(it => `
+    <div class="d-flex justify-content-between align-items-center p-2 border-bottom">
+      <div>
+        <strong>${it.title}</strong> <small class="text-muted">x${it.qty}</small><br>
+        <small class="text-muted">R$ ${Number(it.price).toFixed(2)}</small>
+      </div>
+      <div>
+        <button class="btn btn-sm btn-outline-light" onclick="updateQty(${JSON.stringify(it.id)}, ${it.qty - 1})">-</button>
+        <button class="btn btn-sm btn-outline-light" onclick="updateQty(${JSON.stringify(it.id)}, ${it.qty + 1})">+</button>
+        <button class="btn btn-sm btn-danger" onclick="removeFromCart(${JSON.stringify(it.id)})">✕</button>
+      </div>
+    </div>
+  `).join('') + `<div class="p-2"><strong>Total: R$ ${subtotal.toFixed(2)}</strong></div>
+    <div class="p-2"><button class="btn btn-success w-100" onclick="checkout()">Finalizar Compra</button></div>`;
+}
+
+/* Checkout: envia cart para o backend criar preferência (Mercado Pago) */
+async function checkout(){
+  const { items, total } = cartTotals();
+  if(items.length === 0){ alert('Carrinho vazio'); return; }
+
+  // mapear para formato do backend
+  const payload = { items }; // backend decide como interpretar
+
+  try {
+    const resp = await fetch('/create-preference', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(payload)
+    });
+    if(!resp.ok) throw new Error('Erro no servidor');
+    const data = await resp.json();
+    // espera receber { init_point: 'https://...' } ou { payment_url: '...' }
+    if(data.init_point) {
+      // redireciona para Mercado Pago
+      window.location.href = data.init_point;
+    } else if(data.checkout_url) {
+      window.location.href = data.checkout_url;
+    } else {
+      alert('Resposta inesperada de pagamento: ' + JSON.stringify(data));
+    }
+  } catch (err) {
+    console.error(err);
+    alert('Erro ao iniciar pagamento: ' + err.message);
+  }
+}
+
+/* inicializar mini cart se existir container */
+document.addEventListener('DOMContentLoaded', ()=> {
+  renderCartMini();
+});
 </script>
 
 </body>

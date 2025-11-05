@@ -132,45 +132,78 @@
         width: 90%;
       }
     }
+
+     /* 🦶 Footer */
+    .footer-custom {
+      background-color: #0f0f0f;
+      color: #d1d1d1;
+      margin-top: 4rem;
+    }
+
+    .footer-title {
+      color: #00ff66;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .footer-link {
+      color: #d1d1d1;
+      text-decoration: none;
+    }
+
+    .footer-link:hover {
+      color: #ff0080;
+    }
+
+    .social-link {
+      color: #d1d1d1;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.3s;
+    }
+
+    .social-link:hover {
+      color: #ff0080;
+    }
   </style>
 </head>
 <body>
 
-  <!-- Navbar -->
   <!-- ✅ Navbar -->
-  <nav class="navbar navbar-expand-lg">
+  <nav class="navbar navbar-expand">
     <div class="container-fluid">
-      <a class="navbar-brand" href="#">MasterCode &lt;/&gt;</a>
-
-      <button class="navbar-toggler text-success border-success" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+      <a class="navbar-brand" href="#">
+        <img height="80px" width="80px" src="./logo.png" alt="logo mastercode">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
         <span class="navbar-toggler-icon"></span>
       </button>
-
-      <div class="collapse navbar-collapse justify-content-center" id="navbarSupportedContent">
-        <ul class="navbar-nav mb-2 mb-lg-0 text-center">
-          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link active" href="perfil.html">Perfil</a></li>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="home.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="perfil.html">Perfil</a></li>
           <li class="nav-item"><a class="nav-link" href="servicos.html">Serviços</a></li>
           <li class="nav-item"><a class="nav-link" href="orcamentos.html">Orçamentos</a></li>
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="cursos.html" data-bs-toggle="dropdown">Cursos</a>
             <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="#">Curso 1</a></li>
-              <li><a class="dropdown-item" href="#">Curso 2</a></li>
-              <li><a class="dropdown-item" href="#">Curso 3</a></li>
-              <li><a class="dropdown-item" href="#">Curso 4</a></li>
+              <li><a class="dropdown-item" href="cursos.html">curso 1</a></li>
+              <li><a class="dropdown-item" href="cursos.html">curso 2</a></li>
+              <li><a class="dropdown-item" href="cursos.html">curso 3</a></li>
+              <li><a class="dropdown-item" href="cursos.html">curso 4</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#">Outro</a></li>
             </ul>
           </li>
           <li class="nav-item"><a class="nav-link" href="inscri-cursos.html">inscrições</a></li>
           <li class="nav-item"><a class="nav-link" href="area-aluno.html">Area Aluno</a></li>
-
-          <li class="nav-item"><a class="nav-link" href="#">Login</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">Cadastro</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Log-in</a></li>
+          <li class="nav-item"><a class="nav-link" href="cadastro.html">Cadastro</a></li>
         </ul>
-
-        <!-- Formulário de busca -->
-        <form class="d-flex ms-lg-3" role="search">
-          <input class="form-control me-2" type="search" placeholder="Pesquisar...">
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search">
           <button class="btn-magenta" type="submit">Search</button>
         </form>
       </div>
@@ -187,6 +220,36 @@
   <div class="container my-5">
     <div class="row g-4" id="courseList"></div>
   </div>
+
+    <!-- ✅ Footer -->
+  <footer class="footer-custom text-center text-lg-start">
+    <div class="container py-5">
+      <div class="row gy-4">
+        <div class="col-lg-4">
+          <h5 class="footer-title">💻 Mastercode &lt;/&gt;</h5>
+          <p>Projeto com tema hacker moderno, design responsivo e interativo.</p>
+        </div>
+        <div class="col-lg-4">
+          <h5 class="footer-title">Links Úteis</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="perfil.html" class="footer-link">Perfil</a></li>
+            <li><a href="servicos.html" class="footer-link">Serviços</a></li>
+            <li><a href="orcamentos.html" class="footer-link">Orçamentos</a></li>
+            <li><a href="#" class="footer-link">Cursos</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h5 class="footer-title">Redes Sociais</h5>
+          <a href="#" class="social-link"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+          <a href="#" class="social-link"><i class="bi bi-facebook"></i> Facebook</a>
+          <a href="#" class="social-link"><i class="bi bi-instagram"></i> Instagram</a>
+          <a href="#" class="social-link"><i class="bi bi-youtube"></i> YouTube</a>
+        </div>
+      </div>
+    </div>
+    <div class="text-center p-3 bg-black">© 2025 Mastercode — Todos os direitos reservados.</div>
+  </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   <script>

@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MasterCode | Portfólio</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+  :root{
+    --bg:#070b08;
+    --card:#101214;
+    --muted:#b8c1b0;
+    --neon-green:#00ff66;
+    --neon-magenta:#ff4fa3;
+    --glass: rgba(255,255,255,0.03);
+  }
+
+  /* Reset / base */
+  *{box-sizing: border-box}
+  body{
+    margin:0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background:
+      radial-gradient(1200px 600px at 10% 10%, rgba(0,255,102,0.03), transparent 8%),
+      radial-gradient(1000px 500px at 90% 90%, rgba(255,79,163,0.02), transparent 12%),
+      var(--bg);
+    color:#e6efe8;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding-bottom:4rem;
+    min-height:100vh;
+  }
+
+  /* 🌐 Navbar */
+    .navbar {
+      background-color: #0d0d0d;
+      border-bottom: 2px solid #00ff00;
+      box-shadow: 0 2px 8px rgba(0, 255, 0, 0.2);
+    }
+
+    .navbar-brand {
+      color: #00ff00;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .navbar-brand:hover {
+      color: #ff4fa3;
+    }
+
+    .nav-link {
+      color: #e0e0e0;
+      transition: color 0.3s;
+    }
+
+    .nav-link:hover {
+      color: #ff4fa3;
+      text-shadow: 0 0 6px rgba(255, 79, 163, 0.7);
+    }
+
+    .nav-link.active {
+      color: #ff4fa3;
+      text-shadow: 0 0 6px rgba(255, 79, 163, 0.8);
+    }
+
+    /* 🔎 Search */
+    .form-control {
+      background-color: #1a1a1a;
+      border: 1px solid #00ff00;
+      color: #e0e0e0;
+    }
+
+    .form-control:focus {
+      box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+      border-color: #00ff00;
+    }
+
+    .btn-magenta {
+      background-color: #8a005f;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    .btn-magenta:hover {
+      background-color: #b3007d;
+      box-shadow: 0 0 10px rgba(179, 0, 125, 0.5);
+    }
+
+    /* 📱 Responsividade Navbar */
+    @media (max-width: 320px) {
+      .navbar-brand {
+        display: block;
+        text-align: center;
+        width: 100%;
+        margin-bottom: 10px;
+        font-size: 1.2rem;
+      }
+
+      .navbar-toggler {
+        display: block;
+        margin: 0 auto;
+      }
+
+      .navbar-collapse {
+        text-align: center;
+      }
+
+      .navbar-nav .nav-link {
+        font-size: 0.95rem;
+        padding: 8px 0;
+      }
+
+      form.d-flex {
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        margin-top: 10px;
+      }
+
+      .form-control {
+        width: 90%;
+      }
+
+      .btn-magenta {
+        width: 90%;
+      }
+    }
+
+
+
+  /* Header */
+  header {
+    padding: 32px 20px;
+    border-bottom: 1px solid rgba(0,255,102,0.06);
+    background: linear-gradient(180deg, rgba(0,0,0,0.12), transparent);
+    position: sticky;
+    top:0;
+    z-index:50;
+    backdrop-filter: blur(6px);
+  }
+  .brand {
+    display:flex;
+    align-items:center;
+    gap:.8rem;
+  }
+  .logo-dot {
+    width:14px; height:14px; border-radius:4px;
+    background: linear-gradient(180deg, var(--neon-green), #66ffd0);
+    box-shadow: 0 0 12px rgba(0,255,102,0.25), 0 0 30px rgba(0,255,102,0.06);
+  }
+  h1 { margin:0; font-size:1.25rem; letter-spacing:.6px; color:var(--neon-green) }
+  p.lead { margin:0; color:var(--muted); font-size:.95rem; }
+
+  .container-xl {
+    max-width:1200px; margin: 28px auto;
+    padding-left:20px; padding-right:20px;
+  }
+
+  /* Tech chips row */
+  .tech-row {
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+    align-items:center;
+    padding:18px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.01));
+    border-radius:12px;
+    border:1px solid rgba(0,255,102,0.04);
+    margin-bottom:22px;
+  }
+  .tech {
+    display:flex;
+    gap:.9rem;
+    align-items:center;
+    background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+    padding:10px 14px;
+    border-radius:12px;
+    min-width:170px;
+    transition: transform .28s ease, box-shadow .28s ease;
+    cursor:default;
+    border:1px solid rgba(255,255,255,0.03);
+  }
+  .tech:hover{ transform:translateY(-6px); box-shadow: 0 10px 30px rgba(0,0,0,0.6) }
+  .tech .icon {
+    width:80px; height:80px; display:flex; align-items:center; justify-content:center;
+    border-radius:10px; flex:0 0 80px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.03);
+  }
+  .tech .icon svg { width:64px; height:64px; display:block; }
+
+  .tech .meta { flex:1; }
+  .tech .meta .t { color:#fff; font-weight:600; font-size:0.95rem; }
+  .tech .meta .s { color:var(--muted); font-size:0.82rem; margin-top:4px; }
+
+  /* Projects grid */
+  .projects-grid {
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:20px;
+    align-items:stretch;
+  }
+  @media(max-width:1100px){ .projects-grid{ grid-template-columns: repeat(2,1fr); } }
+  @media(max-width:700px){ .projects-grid{ grid-template-columns: 1fr; } }
+
+  .project {
+    background:var(--card);
+    border-radius:12px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    border:1px solid rgba(0,255,102,0.03);
+    transform:translateY(0);
+    transition: transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .28s ease;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+    min-height: 320px;
+  }
+  .project:hover{ transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
+
+  .project-media {
+    height: 160px;
+    background-size:cover;
+    background-position:center;
+    position:relative;
+  }
+  .project-media::after{
+    content:"";
+    position:absolute; inset:0;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,0.45));
+  }
+
+  .project-body {
+    padding:16px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    flex:1;
+  }
+  .project-title { font-weight:700; color:#fff; margin:0; font-size:1.05rem; }
+  .project-desc { color:var(--muted); font-size:0.92rem; margin:0; flex:1; }
+  .tags { display:flex; gap:8px; flex-wrap:wrap; margin-top:6px; }
+  .tag {
+    font-size:0.75rem; color:var(--neon-green);
+    background: rgba(0,255,102,0.05); padding:6px 8px; border-radius:6px;
+    border:1px solid rgba(0,255,102,0.05);
+  }
+  .project-footer {
+    display:flex; gap:8px; align-items:center; justify-content:space-between;
+    margin-top:6px;
+  }
+  .btn-ghost {
+    background:transparent; border:1px solid rgba(255,255,255,0.04);
+    color:var(--neon-green); padding:.55rem .85rem; border-radius:8px; font-weight:600;
+    transition: all .18s ease;
+  }
+  .btn-ghost:hover{
+    background: linear-gradient(90deg, rgba(0,255,102,0.06), rgba(255,79,163,0.02));
+    color:#000; border-color: transparent;
+    box-shadow: 0 6px 18px rgba(0,255,102,0.06);
+  }
+
+  /* subtle neon border on hover project title */
+  .project:hover .project-title {
+    text-shadow: 0 0 8px rgba(0,255,102,0.14), 0 0 20px rgba(255,79,163,0.04);
+  }
+
+  /* Entry reveal animation */
+  .reveal { opacity:0; transform: translateY(14px) scale(.995); transition: all .6s cubic-bezier(.2,.9,.2,1); }
+  .reveal.visible { opacity:1; transform: translateY(0) scale(1); }
+
+  /* decorative neon lines */
+  .neon-line {
+    height:2px; background: linear-gradient(90deg, rgba(0,255,102,0), rgba(0,255,102,0.25), rgba(255,79,163,0.0));
+    margin:18px 0;
+    border-radius:2px;
+    filter: drop-shadow(0 0 8px rgba(0,255,102,0.06));
+  }
+
+  /* small helper */
+  .muted { color:var(--muted); font-size:.9rem }
+
+  .footer-title {
+  
+  color: #00ff66; /* Verde hacker */
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.footer-link {
+  color: #d1d1d1;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-link:hover {
+  color: #ff0080; /* Rosa magenta escuro no hover */
+}
+
+.social-icons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.social-icon {
+  color: #d1d1d1;
+  font-size: 1.5rem;
+  transition: color 0.3s, transform 0.2s;
+}
+
+.social-icon:hover {
+  color: #ff0080;
+  transform: scale(1.1);
+}
+
+.footer-bottom {
+  background-color: #0a0a0a;
+  font-size: 0.9rem;
+}
+
+.social-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.social-link {
+  color: #d1d1d1;
+  text-decoration: none;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: color 0.3s, transform 0.2s;
+}
+
+.social-link i {
+  font-size: 1.3rem;
+}
+
+.social-link:hover {
+  color: #ff0080;
+  transform: translateX(4px);
+}
+
+@media (max-width: 576px) {
+  .social-list {
+    align-items: flex-start;
+  }
+}
+     /* 🦶 Footer */
+    .footer-custom {
+      background-color: #0f0f0f;
+      color: #d1d1d1;
+      margin-top: 4rem;
+    }
+
+    .footer-title {
+      color: #00ff66;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .footer-link {
+      color: #d1d1d1;
+      text-decoration: none;
+    }
+
+    .footer-link:hover {
+      color: #ff0080;
+    }
+
+    .social-link {
+      color: #d1d1d1;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.3s;
+    }
+
+    .social-link:hover {
+      color: #ff0080;
+    }
+</style>
+</head>
+<body>
+
+ <!-- ✅ Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">MasterCode &lt;/&gt;</a>
+
+      <button class="navbar-toggler text-success border-success" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-center" id="navbarSupportedContent">
+        <ul class="navbar-nav mb-2 mb-lg-0 text-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="perfil.html">Perfil</a></li>
+          <li class="nav-item"><a class="nav-link" href="servicos.html">Serviços</a></li>
+          <li class="nav-item"><a class="nav-link" href="orcamentos.html">Orçamentos</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="cursos.html" data-bs-toggle="dropdown">Cursos</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Curso 1</a></li>
+              <li><a class="dropdown-item" href="#">Curso 2</a></li>
+              <li><a class="dropdown-item" href="#">Curso 3</a></li>
+              <li><a class="dropdown-item" href="#">Curso 4</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#">Login</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">Cadastro</a></li>
+        </ul>
+
+        <!-- Formulário de busca -->
+        <form class="d-flex ms-lg-3" role="search">
+          <input class="form-control me-2" type="search" placeholder="Pesquisar...">
+          <button class="btn-magenta" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+<main class="container-xl">
+
+  <!-- Tech Row -->
+  <section class="tech-row reveal" id="techRow">
+    <!-- Tech chips (icons are simple inline SVGs you can replace) -->
+    <div class="tech" title="HTML5">
+      <div class="icon" aria-hidden="true">
+        <!-- HTML5 SVG -->
+        <svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="HTML5">
+          <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#ff6b2d"/><stop offset="1" stop-color="#ff3a00"/></linearGradient></defs>
+          <rect width="128" height="128" rx="14" fill="url(#g1)"/>
+          <path d="M32 22h64l-6 66-26 8-26-8-6-66z" fill="#fff" opacity=".06"/>
+          <path d="M36 42h56l-3 34-25 7-25-7-3-34z" fill="#fff" opacity=".16"/>
+          <text x="64" y="86" fill="#fff" font-size="36" font-weight="700" font-family="monospace" text-anchor="middle">HTML</text>
+        </svg>
+      </div>
+      <div class="meta"><div class="t">HTML5</div><div class="s">Markup semântico</div></div>
+    </div>
+
+    <div class="tech" title="CSS3">
+      <div class="icon" aria-hidden="true">
+        <!-- CSS3 SVG -->
+        <svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+          <rect width="128" height="128" rx="14" fill="#1e90ff"/>
+          <path d="M30 24h68l-6 60-28 8-28-8-6-60z" fill="#fff" opacity=".08"/>
+          <text x="64" y="86" fill="#fff" font-size="32" font-weight="700" font-family="monospace" text-anchor="middle">CSS3</text>
+        </svg>
+      </div>
+      <div class="meta"><div class="t">CSS3</div><div class="s">Flexbox, Grid, animações</div></div>
+    </div>
+
+    <div class="tech" title="JavaScript">
+      <div class="icon">
+        <svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+          <rect width="128" height="128" rx="14" fill="#f7df1e"/>
+          <text x="64" y="86" fill="#111" font-size="36" font-weight="800" font-family="monospace" text-anchor="middle">JS</text>
+        </svg>
+      </div>
+      <div class="meta"><div class="t">JavaScript</div><div class="s">ES6+, DOM, Fetch</div></div>
+    </div>
+
+    <div class="tech" title="Angular">
+      <div class="icon">
+        <svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+          <rect width="128" height="128" rx="14" fill="#dd0031"/>
+          <text x="64" y="86" fill="#fff" font-size="26" font-weight="800" font-family="monospace" text-anchor="middle">NG</text>
+        </svg>
+      </div>
+      <div class="meta"><div class="t">Angular</div><div class="s">SPA e RxJS</div></div>
+    </div>
+
+    <div class="tech" title="TypeScript">
+      <div class="icon">
+        <svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+          <rect width="128" height="128" rx="14" fill="#3178c6"/>
+          <text x="64" y="86" fill="#fff" font-size="26" font-weight="800" font-family="monospace" text-anchor="middle">TS</text>
+        </svg>
+      </div>
+      <div class="meta"><div class="t">TypeScript</div><div class="s">Tipagem e produtividade</div></div>
+    </div>
+
+    <div class="tech" title="Java">
+      <div class="icon">
+        <svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+          <rect width="128" height="128" rx="14" fill="#f89820"/>
+          <text x="64" y="86" fill="#fff" font-size="26" font-weight="800" font-family="monospace" text-anchor="middle">Java</text>
+        </svg>
+      </div>
+      <div class="meta"><div class="t">Java</div><div class="s">Back-end e APIs</div></div>
+    </div>
+
+    <div class="tech" title="Python">
+      <div class="icon">
+        <svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+          <rect width="128" height="128" rx="14" fill="#3776ab"/>
+          <text x="64" y="86" fill="#fff" font-size="26" font-weight="800" font-family="monospace" text-anchor="middle">Py</text>
+        </svg>
+      </div>
+      <div class="meta"><div class="t">Python</div><div class="s">Scripts, dados e automação</div></div>
+    </div>
+  </section>
+
+  <div class="neon-line"></div>
+
+  <!-- Projects Grid -->
+  <section class="projects-grid" id="projectsGrid">
+    <!-- 11 cards - conteúdo gerado via JS (ex.: thumbnails unsplash) -->
+  </section>
+
+</main>
+
+ <!-- ✅ Footer -->
+  <footer class="footer-custom text-center text-lg-start">
+    <div class="container py-5">
+      <div class="row gy-4">
+        <div class="col-lg-4">
+          <h5 class="footer-title">💻 Mastercode &lt;/&gt;</h5>
+          <p>Projeto com tema hacker moderno, design responsivo e interativo.</p>
+        </div>
+        <div class="col-lg-4">
+          <h5 class="footer-title">Links Úteis</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="perfil.html" class="footer-link">Perfil</a></li>
+            <li><a href="servicos.html" class="footer-link">Serviços</a></li>
+            <li><a href="orcamentos.html" class="footer-link">Orçamentos</a></li>
+            <li><a href="#" class="footer-link">Cursos</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h5 class="footer-title">Redes Sociais</h5>
+          <a href="#" class="social-link"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+          <a href="#" class="social-link"><i class="bi bi-facebook"></i> Facebook</a>
+          <a href="#" class="social-link"><i class="bi bi-instagram"></i> Instagram</a>
+          <a href="#" class="social-link"><i class="bi bi-youtube"></i> YouTube</a>
+        </div>
+      </div>
+    </div>
+    <div class="text-center p-3 bg-black">© 2025 Mastercode — Todos os direitos reservados.</div>
+  </footer>
+
+
+<script>
+  // Dados de exemplo: substitua pelos seus trabalhos (title, desc, tags, image)
+  const projects = [
+    { id:1, title:"Landing Interativa", desc:"Landing page com animações CSS e performance otimizada.", tags:["HTML","CSS","JS"], img:"https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=1f4a0eea12f7f5c3b3f5f8e3b3ab2b6c" },
+    { id:2, title:"Dashboard Analytics", desc:"Painel responsivo integrando APIs e visualizações.", tags:["React","TS","API"], img:"https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=fb9c4f7289a4fbb5e6c7b2d1b9a8f2b9" },
+    { id:3, title:"E-commerce UI", desc:"UI/UX moderna com checkout otimizado.", tags:["HTML","CSS","Stripe"], img:"https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=d4b4a1a2df5b8a1c7a45f7c6a1bd2f9e" },
+    { id:4, title:"App Mobile Híbrido", desc:"App cross-platform com integração nativa.", tags:["Ionic","Angular"], img:"https://images.unsplash.com/photo-1520880867055-1e30d1cb001c?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=71f0a87efc9a7f7f7d0b2b6b0b3a2a1c" },
+    { id:5, title:"Automação Python", desc:"Scripts para automação de tarefas e análise de dados.", tags:["Python","Automation"], img:"https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=6d0e6b8a3b2b6a8d3f1b2e5a9e4b3c2d" },
+    { id:6, title:"Sistema de Reservas", desc:"Backend em Java com arquitetura modular.", tags:["Java","Spring"], img:"https://images.unsplash.com/photo-1524253482453-3fed8d2fe12b?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=8b7a9c4a0c2e6e9b1d4f3b2c5a6b7c8d" },
+    { id:7, title:"Portfolio Pessoal", desc:"Portfolio com animações, tema escuro e responsividade.", tags:["HTML","CSS","JS"], img:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=5a2b9f3a1c7a4b8c6d1f9e3b2a6c7d8e" },
+    { id:8, title:"CMS Custom", desc:"Painel de administração simples e performático.", tags:["React","Node"], img:"https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c" },
+    { id:9, title:"Chatbot Inteligente", desc:"Assistente com NLP e integração via API.", tags:["Python","NLP"], img:"https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=3b8a6d7c5f1e2d3c4b5a6a7c8d9e0f1a" },
+    { id:10, title:"Plugin de Visualização", desc:"Componente reusável para dashboards.", tags:["TS","D3"], img:"https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=9a7b6f5e4d3c2b1a0f9e8d7c6b5a4c3b" },
+    { id:11, title:"Site Institucional", desc:"Site institucional com SEO e acessibilidade.", tags:["HTML","CSS","A11y"], img:"https://images.unsplash.com/photo-1520975914163-9e64a1f8b8d8?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=4f5e6a7b8c9d0e1f2a3b4c5d6e7f8a9b" }
+  ];
+
+  const grid = document.getElementById('projectsGrid');
+
+  function createProjectCard(p) {
+    const el = document.createElement('article');
+    el.className = 'project reveal';
+    el.dataset.id = p.id;
+    el.innerHTML = `
+      <div class="project-media" style="background-image: url('${p.img}');"></div>
+      <div class="project-body">
+        <h3 class="project-title">${p.title}</h3>
+        <p class="project-desc">${p.desc}</p>
+        <div class="tags">
+          ${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}
+        </div>
+        <div class="project-footer">
+          <small class="muted">Projeto #${p.id}</small>
+          <div>
+            <button class="btn-ghost" onclick="openDemo(${p.id})">Ver Demo</button>
+            <button class="btn-ghost" onclick="openRepo(${p.id})">Código</button>
+          </div>
+        </div>
+      </div>
+    `;
+    return el;
+  }
+
+  // render projects
+  projects.forEach(p => grid.appendChild(createProjectCard(p)));
+
+  // Handlers (substitua links reais)
+  function openDemo(id){ alert('Abrir demo do projeto ID: ' + id); }
+  function openRepo(id){ alert('Abrir repositório do projeto ID: ' + id); }
+
+  // IntersectionObserver para revelar elementos ao rolar
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){ entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

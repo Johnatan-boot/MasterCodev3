@@ -16,10 +16,67 @@
       flex-direction: column;
     }
 
+    /* 🌐 Navbar */
+    .navbar {
+      background-color: #0d0d0d;
+      border-bottom: 2px solid #00ff00;
+      box-shadow: 0 2px 8px rgba(0, 255, 0, 0.2);
+    }
+
+    .navbar-brand {
+      color: #00ff00;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .navbar-brand:hover {
+      color: #ff4fa3;
+    }
+
+    .nav-link {
+      color: #e0e0e0;
+      transition: color 0.3s;
+    }
+
+    .nav-link:hover {
+      color: #ff4fa3;
+      text-shadow: 0 0 6px rgba(255, 79, 163, 0.7);
+    }
+
+    .nav-link.active {
+      color: #ff4fa3;
+      text-shadow: 0 0 6px rgba(255, 79, 163, 0.8);
+    }
+
+    /* 🔎 Search */
+    .form-control {
+      background-color: #1a1a1a;
+      border: 1px solid #00ff00;
+      color: #e0e0e0;
+    }
+
+    .form-control:focus {
+      box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+      border-color: #00ff00;
+    }
+
+    .btn-magenta {
+      background-color: #8a005f;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    .btn-magenta:hover {
+      background-color: #b3007d;
+      box-shadow: 0 0 10px rgba(179, 0, 125, 0.5);
+    }
+
     .course-container {
       max-width: 800px;
       margin: 4rem auto;
-      background: rgba(26,26,26,0.85);
+      background: rgba(26, 26, 26, 0.85);
       backdrop-filter: blur(6px);
       border-radius: 12px;
       padding: 2rem;
@@ -48,18 +105,32 @@
       border-left: 4px solid #00ff66;
     }
 
+    /* Botões estilo Matrix */
     .btn-inscrever {
-      background-color: #8a005f;
-      color: #fff;
+      background-color: #00ff66;
+      color: #0b0f0c;
       border: none;
       border-radius: 8px;
       margin-top: 1.5rem;
       padding: 0.8rem 1.5rem;
-      transition: 0.3s;
+      font-weight: bold;
+      transition: 0.3s ease;
     }
+
     .btn-inscrever:hover {
       background-color: #ff4fa3;
-      box-shadow: 0 0 10px rgba(255,79,163,0.5);
+      color: #fff;
+      box-shadow: 0 0 12px rgba(255,79,163,0.6);
+      transform: scale(1.03);
+    }
+
+    .btn-inscrever i {
+      margin-right: 8px;
+      transition: color 0.3s ease;
+    }
+
+    .btn-inscrever:hover i {
+      color: #00ff66;
     }
 
     @keyframes fadeInUp {
@@ -75,9 +146,60 @@
       border-top: 2px solid #00ff66;
       color: #b0b0b0;
     }
+
+    /* Mini carrinho flutuante */
+    #cartMini {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 280px;
+      background: rgba(15, 15, 15, 0.95);
+      border: 1px solid #00ff66;
+      border-radius: 10px;
+      color: #fff;
+      z-index: 9999;
+      box-shadow: 0 0 15px rgba(0,255,102,0.3);
+      font-size: 0.9rem;
+    }
   </style>
 </head>
 <body>
+  <!-- ✅ Navbar -->
+  <nav class="navbar navbar-expand">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">
+        <img height="80px" width="80px" src="./logo.png" alt="logo mastercode">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="home.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="perfil.html">Perfil</a></li>
+          <li class="nav-item"><a class="nav-link" href="servicos.html">Serviços</a></li>
+          <li class="nav-item"><a class="nav-link" href="orcamentos.html">Orçamentos</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="cursos.html" data-bs-toggle="dropdown">Cursos</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="cursos.html">curso 1</a></li>
+              <li><a class="dropdown-item" href="cursos.html">curso 2</a></li>
+              <li><a class="dropdown-item" href="cursos.html">curso 3</a></li>
+              <li><a class="dropdown-item" href="cursos.html">curso 4</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#">Outro</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Log-in</a></li>
+          <li class="nav-item"><a class="nav-link" href="cadastro.html">Cadastro</a></li>
+        </ul>
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search">
+          <button class="btn-magenta" type="submit">Search</button>
+        </form>
+      </div>
+    </div>
+  </nav>
 
   <div class="container course-container">
     <h1 class="course-title" id="cursoTitulo"></h1>
@@ -88,30 +210,95 @@
     <h5 class="mt-4">📘 Grade Curricular</h5>
     <ul class="grade-list" id="cursoGrade"></ul>
 
-    <button class="btn-inscrever" onclick="inscreverCurso()">Inscrever-se</button>
+    <button class="btn-inscrever" onclick="inscreverCurso()">
+      <i class="bi bi-person-plus"></i> Inscrever-se
+    </button>
+    <button class="btn-inscrever ms-2" onclick="addCourseToCart(true)">
+      <i class="bi bi-cart-plus"></i> Adicionar ao Carrinho
+    </button>
   </div>
+
+  <div id="cartMini" class="p-2 text-muted">Carrinho vazio</div>
 
   <footer>
     <small>&copy; 2025 MasterCode. Todos os direitos reservados.</small>
   </footer>
 
   <script>
-    const curso = JSON.parse(localStorage.getItem("cursoSelecionado"));
+  /* === Inicialização do curso === */
+  const curso = JSON.parse(localStorage.getItem("cursoSelecionado"));
+  if (curso) {
+    document.getElementById("cursoTitulo").textContent = curso.titulo;
+    document.getElementById("cursoDescricao").textContent = curso.descricao;
+    document.getElementById("cursoDuracao").textContent = curso.duracao;
+    document.getElementById("cursoPreco").textContent = curso.preco;
+    document.getElementById("cursoGrade").innerHTML = curso.grade.map(item => `<li>${item}</li>`).join('');
+  } else {
+    window.location.href = "cursos.html";
+  }
 
-    if (curso) {
-      document.getElementById("cursoTitulo").textContent = curso.titulo;
-      document.getElementById("cursoDescricao").textContent = curso.descricao;
-      document.getElementById("cursoDuracao").textContent = curso.duracao;
-      document.getElementById("cursoPreco").textContent = curso.preco;
-      document.getElementById("cursoGrade").innerHTML = curso.grade.map(item => `<li>${item}</li>`).join('');
+  /* === Carrinho === */
+  const CART_KEY = 'mc_cart';
+  function getCart() {
+    try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; }
+    catch(e) { return []; }
+  }
+  function saveCart(cart) { localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
+
+  function addToCart(item) {
+    const cart = getCart();
+    const idx = cart.findIndex(i => i.id === item.id);
+    if (idx >= 0) cart[idx].qty++;
+    else cart.push(item);
+    saveCart(cart);
+    renderCartMini();
+  }
+
+  function renderCartMini() {
+    const el = document.getElementById('cartMini');
+    const cart = getCart();
+    if (cart.length === 0) {
+      el.innerHTML = '<div class="p-2 text-muted">Carrinho vazio</div>';
+      return;
+    }
+    const subtotal = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+    el.innerHTML = cart.map(i => `
+      <div class="d-flex justify-content-between align-items-center p-2 border-bottom">
+        <div>
+          <strong>${i.title}</strong> <small>x${i.qty}</small><br>
+          <small>R$ ${i.price.toFixed(2)}</small>
+        </div>
+      </div>
+    `).join('') + `<div class="p-2"><strong>Total: R$ ${subtotal.toFixed(2)}</strong></div>`;
+  }
+
+  /* === Funções principais === */
+  function inscreverCurso() {
+    const enrolled = JSON.parse(localStorage.getItem('enrolledCourses')) || [];
+    if (!enrolled.some(c => c.id === curso.id)) {
+      enrolled.push(curso);
+      localStorage.setItem('enrolledCourses', JSON.stringify(enrolled));
+      addCourseToCart(true);
+      alert(`✅ Você se inscreveu no curso: ${curso.titulo}`);
     } else {
-      window.location.href = "cursos.html";
+      alert('⚠️ Você já está inscrito neste curso!');
+      window.location.href = "carrinho.html";
     }
+  }
 
-    function inscreverCurso() {
-      alert(`Você se inscreveu no curso: ${curso.titulo}`);
-      // Aqui pode futuramente salvar no localStorage ou enviar pro backend
-    }
+  function addCourseToCart(redirect = false) {
+    const item = {
+      id: curso.id || Date.now(),
+      title: curso.titulo,
+      price: parseFloat(curso.preco) || 0,
+      qty: 1
+    };
+    addToCart(item);
+    alert(`🛒 Curso "${curso.titulo}" adicionado ao carrinho!`);
+    if (redirect) setTimeout(() => window.location.href = "carrinho.html", 800);
+  }
+
+  document.addEventListener('DOMContentLoaded', renderCartMini);
   </script>
 </body>
 </html>

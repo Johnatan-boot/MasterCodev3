@@ -245,38 +245,39 @@
 </head>
 <body>
 
-  <!-- ✅ Navbar -->
-  <!-- ✅ Navbar -->
-  <nav class="navbar navbar-expand-lg">
+ 
+<!-- ✅ Navbar -->
+  <nav class="navbar navbar-expand">
     <div class="container-fluid">
-      <a class="navbar-brand" href="#">MasterCode &lt;/&gt;</a>
-
-      <button class="navbar-toggler text-success border-success" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+      <a class="navbar-brand" href="#">
+        <img height="80px" width="80px" src="./logo.png" alt="logo mastercode">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
         <span class="navbar-toggler-icon"></span>
       </button>
-
-      <div class="collapse navbar-collapse justify-content-center" id="navbarSupportedContent">
-        <ul class="navbar-nav mb-2 mb-lg-0 text-center">
-          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link active" href="perfil.html">Perfil</a></li>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="home.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="perfil.html">Perfil</a></li>
           <li class="nav-item"><a class="nav-link" href="servicos.html">Serviços</a></li>
           <li class="nav-item"><a class="nav-link" href="orcamentos.html">Orçamentos</a></li>
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" href="cursos.html" data-bs-toggle="dropdown">Cursos</a>
             <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="#">Curso 1</a></li>
-              <li><a class="dropdown-item" href="#">Curso 2</a></li>
-              <li><a class="dropdown-item" href="#">Curso 3</a></li>
-              <li><a class="dropdown-item" href="#">Curso 4</a></li>
+              <li><a class="dropdown-item" href="cursos.html">curso 1</a></li>
+              <li><a class="dropdown-item" href="cursos.html">curso 2</a></li>
+              <li><a class="dropdown-item" href="cursos.html">curso 3</a></li>
+              <li><a class="dropdown-item" href="cursos.html">curso 4</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#">Outro</a></li>
             </ul>
           </li>
-          <li class="nav-item"><a class="nav-link" href="#">Login</a></li>
-          <li class="nav-item"><a class="nav-link" href="#">Cadastro</a></li>
+          <li class="nav-item"><a class="nav-link" href="inscri-cursos.html">inscrições</a></li>
+          <li class="nav-item"><a class="nav-link" href="area-aluno.html">Area Aluno</a></li>
+          <li class="nav-item"><a class="nav-link" href="cadastro.html">Cadastro</a></li>
         </ul>
-
-        <!-- Formulário de busca -->
-        <form class="d-flex ms-lg-3" role="search">
-          <input class="form-control me-2" type="search" placeholder="Pesquisar...">
+        <form class="d-flex" role="search">
+          <input class="form-control me-2" type="search" placeholder="Search">
           <button class="btn-magenta" type="submit">Search</button>
         </form>
       </div>

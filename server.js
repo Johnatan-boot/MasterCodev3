@@ -1,70 +1,141 @@
+// ===================== CONFIGURAÇÕES INICIAIS =====================
+const db = require('./database');
+require('dotenv').config();
 const path = require("path");
-
-//esta linha significa que o node.js vai fazer importação de modulos require significa -> importação
 const http = require("http");
-//proximo passo
-/*O módulo httpé responsável por criar e subir um servidor, mas qual servidor ele irá subir? Sim, até agora não criamos nenhum servidor, como essa é uma tarefa um tanto quanto chata, vamos utilizar um framework chamadoExpress:
-*/
-const express = require("express"); //importando o modulo express.js Pois é, ele é o responsável por realizar o download de nossas dependências, 
+const express = require("express");
+const bodyParser = require('body-parser');
+const mercadopago = require('mercadopago');
+const cors = require('cors');
 
-/*Definindo a rota de nosso servidor e Criamos o App
-Para exemplo do post vamos definir apenas a rota principal, em outras palavras, a rota raiz, que é acessada quando informamos apenas a porta.
-O primeiro passo será criar uma app, podemos fazer isso executando uma função que o express possuí:*/
 const app = express();
 
-
-/*Subindo o servidor
-Agora que já temos tudo que precisamos vamos de fato subir nosso servidor.
-Conforme dito anteriormante, para subir nosso servidor vamos utilizar o módulo do http, através dele temos uma função chamada createServer onde devemos passar um servidor para ele, mas, quem será nosso servidor? Sim, se você pensou no express parabéns, você acertou.*/
-//http.createServer(express); trecho desnecessario
+// ===================== MIDDLEWARES =====================
+app.use(cors());
+app.use(bodyParser.json());
 
 // Servir arquivos estáticos (CSS, JS, imagens)
 app.use(express.static(path.join(__dirname, 'public')));
 
-/*CRIANDO NOSSA PRIMEIRA ROTA*/
-/*Olha Express, quando alguém realizar uma requisição do tipo get para a raiz (informando apenas 
-a porta), pegue a resposta (res) e envie (send) uma tag h1 com o conteúdo “Servidor rodando com ExpressJS”.*/
-// Rota principal
-app.get('/home', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'home.html'));
-});
-app.get('/cadastro', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'cadastro.html'));
-});
-app.get('/login', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'login.html'));
-});
-app.get('/dashboard', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'dashboard.html'));
-});
-app.get('/perfil', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'perfil.html'));
-});
-app.get('/servicos', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'servicos.html'));
-});
-app.get('/orcamentos', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'orcamentos.html'));
-});
-app.get('/cursos', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'cursos.html'));
-});
-app.get('/inscri-cursos', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'inscri-cursos.html'));
-});
-app.get('/area-aluno', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'area-aluno.html'));
-});
-app.get('/detalhes-curso', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'detalhes-curso.html'));
+// ===================== CONFIGURAÇÃO MERCADO PAGO =====================
+mercadopago.configurations = { access_token: process.env.MP_ACCESS_TOKEN };
+
+// ===================== CARRINHO DE COMPRAS (EM MEMÓRIA) =====================
+let carrinho = [];
+
+// ===================== ROTAS DE USUÁRIO =====================
+app.post('/cadastro', (req, res) => {
+  const { nome, email, senha } = req.body;
+
+  db.run(
+    'INSERT INTO users (nome, email, senha) VALUES (?, ?, ?)',
+    [nome, email, senha],
+    function (err) {
+      if (err) return res.status(500).json({ error: 'Erro ao cadastrar usuário' });
+      res.json({ success: true, id: this.lastID });
+    }
+  );
 });
 
+// ===================== CARRINHO DE COMPRAS =====================
+app.post('/carrinho/add', (req, res) => {
+  const { cursoId, title, price, qty } = req.body;
+  const item = { id: cursoId, title, unit_price: price, quantity: qty || 1 };
+  carrinho.push(item);
+  res.json({ carrinho });
+});
 
-/*Rodando o servidor
-Como podemos fazer para que nosso servidor fique rodando eternamente até o mesmo ser parado? Para isso temos a função listen do http, ela recebe como primeiro parâmetro a porta que o servidor ficará escutando (aguardando requisições) e como segundo parâmetro devemos passar uma função de callback (que será executada após o servidor estiver rodando).
-*/
-//http.createServer(express).listen(3000, () => console.log("Servidor rodando local na porta 3000"));
-/*Agora por último, na função createServer devemos passar agora o app e não mais o express:*/
-//http.createServer(app).listen(3000, () => console.log("Servidor rodando local na porta 3000"));
+app.post('/carrinho/remove', (req, res) => {
+  const { cursoId } = req.body;
+  carrinho = carrinho.filter(c => c.id !== cursoId);
+  res.json({ carrinho });
+});
 
-app.listen(3000, () => console.log("Servidor rodando na porta 3000"));
+app.get('/carrinho', (req, res) => {
+  res.json({ carrinho });
+});
+
+// ===================== ADICIONADO: INSCRIÇÃO E PAGAMENTO NO SQLITE =====================
+app.post('/inscricao', (req, res) => {
+  const { user_id, curso_id } = req.body;
+
+  db.run(
+    'INSERT INTO inscricoes (user_id, curso_id) VALUES (?, ?)',
+    [user_id, curso_id],
+    function(err) {
+      if (err) return res.status(500).json({ error: 'Erro ao criar inscrição', details: err.message });
+      res.json({ success: true, inscricao_id: this.lastID });
+    }
+  );
+});
+
+app.delete('/inscricao/:id', (req, res) => {
+  const { id } = req.params;
+  db.run(
+    'DELETE FROM inscricoes WHERE id = ?',
+    [id],
+    function(err) {
+      if (err) return res.status(500).json({ error: 'Erro ao remover inscrição', details: err.message });
+      res.json({ success: true, removed: this.changes });
+    }
+  );
+});
+
+// ===================== ENDPOINT DE PAGAMENTO =====================
+app.post('/create-preference', async (req, res) => {
+  try {
+    const items = carrinho;
+    if (!items || items.length === 0) {
+      return res.status(400).json({ error: 'Carrinho vazio' });
+    }
+
+    const preference = {
+      items: items.map(it => ({
+        title: it.title,
+        unit_price: Number(it.unit_price) || 0,
+        quantity: Number(it.quantity) || 1,
+        currency_id: 'BRL'
+      })),
+      back_urls: {
+        success: process.env.BACK_URL_SUCCESS || 'https://seusite.com/pago/sucesso',
+        failure: process.env.BACK_URL_FAILURE || 'https://seusite.com/pago/erro',
+        pending: process.env.BACK_URL_PENDING || 'https://seusite.com/pago/pending'
+      },
+      auto_return: 'approved',
+      external_reference: 'order_' + Date.now()
+    };
+
+    const response = await mercadopago.preferences.create(preference);
+    res.json({ init_point: response.body.init_point, sandbox_init_point: response.body.sandbox_init_point });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Erro ao criar preferência', details: err.message });
+  }
+});
+
+// ===================== WEBHOOK DE PAGAMENTOS =====================
+app.post('/webhook/mp', (req, res) => {
+  console.log('WebHook recebido', req.body);
+  // Aqui você pode consultar a API do Mercado Pago e atualizar o status da compra no SQLite
+  res.sendStatus(200);
+});
+
+// ===================== ROTAS DE PÁGINAS =====================
+app.get('/home', (req, res) => res.sendFile(path.join(__dirname, 'public', 'home.html')));
+app.get('/cadastro', (req, res) => res.sendFile(path.join(__dirname, 'public', 'cadastro.html')));
+app.get('/login', (req, res) => res.sendFile(path.join(__dirname, 'public', 'login.html')));
+app.get('/dashboard', (req, res) => res.sendFile(path.join(__dirname, 'public', 'dashboard.html')));
+app.get('/perfil', (req, res) => res.sendFile(path.join(__dirname, 'public', 'perfil.html')));
+app.get('/portfolio', (req, res) => res.sendFile(path.join(__dirname, 'public', 'portfolio.html')));
+app.get('/servicos', (req, res) => res.sendFile(path.join(__dirname, 'public', 'servicos.html')));
+app.get('/orcamentos', (req, res) => res.sendFile(path.join(__dirname, 'public', 'orcamentos.html')));
+app.get('/cursos', (req, res) => res.sendFile(path.join(__dirname, 'public', 'cursos.html')));
+app.get('/inscri-cursos', (req, res) => res.sendFile(path.join(__dirname, 'public', 'inscri-cursos.html')));
+app.get('/area-aluno', (req, res) => res.sendFile(path.join(__dirname, 'public', 'area-aluno.html')));
+app.get('/detalhes-curso', (req, res) => res.sendFile(path.join(__dirname, 'public', 'detalhes-curso.html')));
+app.get('/detalhes-curso', (req, res) => res.sendFile(path.join(__dirname, 'public', 'detalhes-curso.html')));
+app.get('/carrinho', (req, res) => res.sendFile(path.join(__dirname, 'public', 'carrinho.html')));
+
+// ===================== INICIALIZAÇÃO DO SERVIDOR =====================
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`🚀 Servidor rodando na porta ${PORT}`));
